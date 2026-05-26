@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Star's Pizza | La Pizza Más Auténtica de Tlaquepaque</title>
+  <meta name="description" content="Star's Pizza - Pizzería artesanal en San Pedro Tlaquepaque, Jalisco. Masa artesanal, ingredientes frescos y sabor que enamora. Pide a domicilio o recoge en tienda.">
+  <meta name="keywords" content="pizza, pizzería, Tlaquepaque, Jalisco, domicilio, artesanal, Star's Pizza">
+  <meta name="author" content="Star's Pizza">
+  <meta property="og:title" content="Star's Pizza | La Pizza Más Auténtica de Tlaquepaque">
+  <meta property="og:description" content="Masa artesanal, ingredientes frescos, sabor que enamora. Pide ahora.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭐</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0a0a;
+      --bg-secondary: #111111;
+      --bg-card: #1a1a1a;
+      --bg-card-hover: #222222;
+      --red: #e63946;
+      --red-dark: #c5303c;
+      --red-glow: rgba(230, 57, 70, 0.3);
+      --gold: #ffd700;
+      --gold-dim: #d4a800;
+      --white: #ffffff;
+      --gray-100: #f0f0f0;
+      --gray-200: #d0d0d0;
+      --gray-300: #a0a0a0;
+      --gray-400: #707070;
+      --gray-500: #505050;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Poppins', 'Segoe UI', sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+      --shadow-glow: 0 0 30px var(--red-glow);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-primary);
+      color: var(--gray-200);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--gray-300);
+      font-size: 1.05rem;
+      margin-bottom: 3rem;
+      font-weight: 300;
+    }
+
+    .gold-accent {
+      color: var(--gold);
+    }
+
+    .red-accent {
+      color: var(--red);
+    }
+
+    section {
+      padding: 100px 0;
+    }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .fade-in-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .fade-in-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all var(--transition);
+      background: transparent;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 12px 0;
+      box-shadow: 0 2px 30px rgba(0, 0, 0, 0.5);
+      border-bottom: 1px solid rgba(255, 215, 0, 0.08);
+    }
+
+    .navbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform var(--transition);
+    }
+
+    .navbar-logo:hover {
+      transform: scale(1.03);
+    }
+
+    .navbar-logo span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--gray-200);
+      transition: color var(--transition);
+      position: relative;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--red);
+      transition: width var(--transition);
+      border-radius: 1px;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-cta:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* Mobile menu */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+      z-index: 1001;
+    }
+
+    .mobile-toggle span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      margin: 6px 0;
+      transition: all var(--transition);
+      border-radius: 2px;
+    }
+
+    .mobile-toggle.active span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .mobile-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .mobile-toggle.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg,
+          rgba(10, 10, 10, 0.4) 0%,
+          rgba(10, 10, 10, 0.7) 50%,
+          rgba(10, 10, 10, 0.95) 100%),
+        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1920&q=80')
+        center / cover no-repeat;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--red-glow) 0%, transparent 70%);
+      top: 20%;
+      right: -10%;
+      animation: pulseGlow 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(230, 57, 70, 0.15);
+      border: 1px solid rgba(230, 57, 70, 0.3);
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--red);
+      font-weight: 500;
+      margin-bottom: 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--gold), #ffaa00);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: var(--gray-300);
+      margin-bottom: 36px;
+      font-weight: 300;
+      max-width: 540px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateY(-3px);
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 10px 18px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--gray-200);
+      font-weight: 500;
+      animation: badgeFloat 4s ease-in-out infinite;
+    }
+
+    .badge:nth-child(2) { animation-delay: 0.5s; }
+    .badge:nth-child(3) { animation-delay: 1s; }
+
+    @keyframes badgeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ===== ¿POR QUÉ ELEGIRNOS? ===== */
+    .why-us {
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .why-us::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0.3;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-lg);
+      padding: 40px 28px;
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: var(--red);
+      border-radius: 0 0 4px 4px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(230, 57, 70, 0.2);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--gray-400);
+      font-weight: 300;
+    }
+
+    /* ===== MENÚ ===== */
+    .menu-section {
+      background: var(--bg-primary);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pizza-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .pizza-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(230, 57, 70, 0.2);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .pizza-img-wrapper {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pizza-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .pizza-card:hover .pizza-img-wrapper img {
+      transform: scale(1.1);
+    }
+
+    .pizza-price-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--red);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pizza-info {
+      padding: 24px;
+    }
+
+    .pizza-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .pizza-info p {
+      font-size: 0.9rem;
+      color: var(--gray-400);
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    .btn-add {
+      width: 100%;
+      background: transparent;
+      color: var(--red);
+      border: 2px solid var(--red);
+      padding: 10px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-add:hover {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: var(--shadow-glow);
+    }
+
+    /* ===== RESEÑAS ===== */
+    .reviews-section {
+      background: var(--bg-secondary);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reviews-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0.3;
+    }
+
+    .reviews-carousel {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .reviews-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .review-card {
+      min-width: 100%;
+      padding: 0 20px;
+    }
+
+    .review-content {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      text-align: center;
+      position: relative;
+    }
+
+    .review-content::before {
+      content: '"';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: var(--red);
+      opacity: 0.15;
+      position: absolute;
+      top: -10px;
+      left: 24px;
+      line-height: 1;
+    }
+
+    .review-stars {
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+      letter-spacing: 4px;
+    }
+
+    .star {
+      color: var(--gold);
+      display: inline-block;
+      animation: starPop 0.4s ease backwards;
+    }
+
+    .star:nth-child(1) { animation-delay: 0.1s; }
+    .star:nth-child(2) { animation-delay: 0.2s; }
+    .star:nth-child(3) { animation-delay: 0.3s; }
+    .star:nth-child(4) { animation-delay: 0.4s; }
+    .star:nth-child(5) { animation-delay: 0.5s; }
+
+    @keyframes starPop {
+      0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    .review-text {
+      font-size: 1.1rem;
+      color: var(--gray-200);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gray-500);
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: var(--red);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--red-glow);
+    }
+
+    .carousel-arrows {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .carousel-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .carousel-arrow:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: scale(1.1);
+    }
+
+    /* ===== FORMULARIO DE PEDIDO ===== */
+    .order-section {
+      background: var(--bg-primary);
+      position: relative;
+    }
+
+    .order-form-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-form-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--red), var(--gold), var(--red));
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--gray-200);
+    }
+
+    .form-group label .required {
+      color: var(--red);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .form-control::placeholder {
+      color: var(--gray-500);
+    }
+
+    select.form-control {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23a0a0a0' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      cursor: pointer;
+    }
+
+    select.form-control option {
+      background: var(--bg-card);
+      color: var(--white);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn-whatsapp {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: var(--white);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1.05rem;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition);
+      margin-top: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1fba59;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    #address-group {
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    #address-group.hidden {
+      max-height: 0;
+      margin-bottom: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #address-group.show {
+      max-height: 200px;
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* ===== CONTACTO ===== */
+    .contact-section {
+      background: var(--bg-secondary);
+      position: relative;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0.3;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      background: rgba(230, 57, 70, 0.1);
+      border: 1px solid rgba(230, 57, 70, 0.2);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .contact-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+      font-family: var(--font-body);
+      font-weight: 600;
+    }
+
+    .contact-item p, .contact-item a {
+      font-size: 0.9rem;
+      color: var(--gray-300);
+      font-weight: 300;
+    }
+
+    .contact-item a:hover {
+      color: var(--red);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .social-link {
+      width: 46px;
+      height: 46px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--red);
+      border-color: var(--red);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .map-wrapper {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      height: 380px;
+    }
+
+    .map-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: brightness(0.85) contrast(1.1) saturate(0.8);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #050505;
+      padding: 48px 0 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-logo span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      color: var(--gray-400);
+      font-size: 0.85rem;
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: 0.8rem;
+      color: var(--gray-500);
+    }
+
+    .footer-pride {
+      font-size: 0.8rem;
+      color: var(--gray-400);
+    }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      transition: all var(--transition);
+      cursor: pointer;
+      animation: floatPulse 3s ease-in-out infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 6px 30px rgba(37, 211, 102, 0.5);
+    }
+
+    .whatsapp-float svg {
+      width: 32px;
+      height: 32px;
+      fill: var(--white);
+    }
+
+    @keyframes floatPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.6), 0 0 0 10px rgba(37, 211, 102, 0.1); }
+    }
+
+    /* ===== DECORATIVE ===== */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--red), var(--gold));
+      margin: 0 auto 20px;
+      border-radius: 2px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 70px 0;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: rgba(15, 15, 15, 0.98);
+        backdrop-filter: blur(20px);
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px;
+        gap: 28px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+      }
+
+      .nav-cta-mobile {
+        display: block !important;
+      }
+
+      .nav-cta-desktop {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-badges {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .feature-card {
+        padding: 30px 24px;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+
+      .order-form-wrapper {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .review-content {
+        padding: 28px 20px;
+      }
+
+      .review-text {
+        font-size: 1rem;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .map-wrapper {
+        height: 280px;
+      }
+
+      .whatsapp-float {
+        bottom: 20px;
+        right: 20px;
+        width: 54px;
+        height: 54px;
+      }
+
+      .whatsapp-float svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-buttons {
+        flex-direction: column;
+      }
+
+      .btn-primary, .btn-outline {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .container {
+        padding: 0 16px;
+      }
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--gray-500);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--red);
+    }
+
+    /* ===== MOBILE OVERLAY ===== */
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition);
+    }
+
+    .mobile-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ===== LOADING SKELETON ===== */
+    .pizza-img-wrapper img {
+      background: linear-gradient(110deg, var(--bg-card) 8%, #222 18%, var(--bg-card) 33%);
+      background-size: 200% 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#inicio" class="navbar-logo">⭐ <span>Star's Pizza</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" onclick="closeMenu()">Inicio</a></li>
+        <li><a href="#menu" onclick="closeMenu()">Menú</a></li>
+        <li><a href="#resenas" onclick="closeMenu()">Reseñas</a></li>
+        <li><a href="#pedido" onclick="closeMenu()">Pedidos</a></li>
+        <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+        <li class="nav-cta-mobile" style="display:none;">
+          <a href="#pedido" class="btn-cta" onclick="closeMenu()">🍕 Pedir Ahora</a>
+        </li>
+      </ul>
+      <a href="#pedido" class="btn-cta nav-cta-desktop">🍕 Pedir Ahora</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Menú de navegación">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-tag">📍 San Pedro Tlaquepaque, Jalisco</span>
+        <h1>La Pizza Más <span class="highlight">Auténtica</span> de Tlaquepaque</h1>
+        <p>Masa artesanal, ingredientes frescos, sabor que enamora. Disfruta de nuestra pizza horneada con pasión desde el corazón de Jalisco.</p>
+        <div class="hero-buttons">
+          <a href="#menu" class="btn-primary">🍕 Ver Menú</a>
+          <a href="#pedido" class="btn-outline">📋 Hacer Pedido</a>
+        </div>
+        <div class="hero-badges">
+          <div class="badge">⭐ 4.6 en Google</div>
+          <div class="badge">🍕 +109 reseñas</div>
+          <div class="badge">🛵 Entrega a domicilio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ¿POR QUÉ ELEGIRNOS? ===== -->
+  <section class="why-us" id="porque">
+    <div class="container">
+      <div class="section-divider fade-in"></div>
+      <h2 class="section-title fade-in">¿Por Qué <span class="gold-accent">Elegirnos</span>?</h2>
+      <p class="section-subtitle fade-in">Lo que nos hace diferentes de las demás pizzerías</p>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🔥</span>
+          <h3>Horno de Leña</h3>
+          <p>Cocción tradicional para una masa perfecta con ese sabor ahumado inigualable</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">🌿</span>
+          <h3>Ingredientes Frescos</h3>
+          <p>Seleccionados diariamente para garantizar la más alta calidad en cada pizza</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">⚡</span>
+          <h3>Entrega Rápida</h3>
+          <p>Disponible en Uber Eats y Rappi para que disfrutes sin salir de casa</p>
+        </div>
+        <div class="feature-card fade-in">
+          <span class="feature-icon">❤️</span>
+          <h3>Ambiente Familiar</h3>
+          <p>Un lugar acogedor para disfrutar con familia y amigos en cualquier ocasión</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENÚ ===== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-divider fade-in"></div>
+      <h2 class="section-title fade-in">Nuestras <span class="red-accent">Pizzas</span></h2>
+      <p class="section-subtitle fade-in">Elaboradas con masa artesanal y los mejores ingredientes</p>
+      <div class="menu-grid">
+        <div class="pizza-card fade-in" data-pizza="margherita">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80" alt="Pizza Margherita" loading="lazy">
+            <div class="pizza-price-tag">$120</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza Margherita</h3>
+            <p>Jitomate, mozzarella, albahaca fresca</p>
+            <button class="btn-add" onclick="selectPizza('margherita')">Agregar al pedido</button>
+          </div>
+        </div>
+        <div class="pizza-card fade-in" data-pizza="pepperoni">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80" alt="Pizza Pepperoni" loading="lazy">
+            <div class="pizza-price-tag">$150</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza Pepperoni</h3>
+            <p>Pepperoni importado, queso derretido</p>
+            <button class="btn-add" onclick="selectPizza('pepperoni')">Agregar al pedido</button>
+          </div>
+        </div>
+        <div class="pizza-card fade-in" data-pizza="hawaiana">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza Hawaiana" loading="lazy">
+            <div class="pizza-price-tag">$140</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza Hawaiana</h3>
+            <p>Jamón, piña, queso manchego</p>
+            <button class="btn-add" onclick="selectPizza('hawaiana')">Agregar al pedido</button>
+          </div>
+        </div>
+        <div class="pizza-card fade-in" data-pizza="mexicana">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1600028068383-ea11a7a101f3?w=600&q=80" alt="Pizza Mexicana" loading="lazy">
+            <div class="pizza-price-tag">$160</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza Mexicana</h3>
+            <p>Chorizo, jalapeño, frijoles, crema</p>
+            <button class="btn-add" onclick="selectPizza('mexicana')">Agregar al pedido</button>
+          </div>
+        </div>
+        <div class="pizza-card fade-in" data-pizza="cuatro-quesos">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600&q=80" alt="Pizza 4 Quesos" loading="lazy">
+            <div class="pizza-price-tag">$170</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza 4 Quesos</h3>
+            <p>Mozzarella, gouda, manchego, parmesano</p>
+            <button class="btn-add" onclick="selectPizza('cuatro-quesos')">Agregar al pedido</button>
+          </div>
+        </div>
+        <div class="pizza-card fade-in" data-pizza="lenadora">
+          <div class="pizza-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be65?w=600&q=80" alt="Pizza Leñadora" loading="lazy">
+            <div class="pizza-price-tag">$180</div>
+          </div>
+          <div class="pizza-info">
+            <h3>Pizza Leñadora 🔥</h3>
+            <p>Especialidad de la casa, al horno de leña</p>
+            <button class="btn-add" onclick="selectPizza('lenadora')">Agregar al pedido</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== RESEÑAS ===== -->
+  <section class="reviews-section" id="resenas">
+    <div class="container">
+      <div class="section-divider fade-in"></div>
+      <h2 class="section-title fade-in">Lo Que Dicen Nuestros <span class="gold-accent">Clientes</span></h2>
+      <p class="section-subtitle fade-in">Basado en reseñas reales de Google Maps ⭐ 4.6/5</p>
+
+      <div class="reviews-carousel fade-in">
+        <div class="reviews-track" id="reviewsTrack">
+          <!-- Review 1 -->
+          <div class="review-card">
+            <div class="review-content">
+              <div class="review-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+              <p class="review-text">"Comida muy rica, recomendado! 👍 La atención es excelente y los precios muy accesibles. Sin duda la mejor pizza de la zona."</p>
+              <p class="review-author">— Rene T.</p>
+            </div>
+          </div>
+          <!-- Review 2 -->
+          <div class="review-card">
+            <div class="review-content">
+              <div class="review-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+              <p class="review-text">"Están muy ricas las pizzas y tienen ingredientes frescos, súper amable el dueño. La pedí para llevar y quedó perfecta."</p>
+              <p class="review-author">— Gabriela P.</p>
+            </div>
+          </div>
+          <!-- Review 3 -->
+          <div class="review-card">
+            <div class="review-content">
+              <div class="review-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+              <p class="review-text">"Muy buen lugar, buen servicio y muy buenos boneless 👌 Un lugar perfecto para ir con amigos o familia."</p>
+              <p class="review-author">— Cliente verificado</p>
+            </div>
+          </div>
+          <!-- Review 4 -->
+          <div class="review-card">
+            <div class="review-content">
+              <div class="review-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+              <p class="review-text">"Pizzas deliciosas y personal muy amable, sin duda regresaré pronto :) La masa artesanal se nota mucho."</p>
+              <p class="review-author">— Cliente verificado</p>
+            </div>
+          </div>
+          <!-- Review 5 -->
+          <div class="review-card">
+            <div class="review-content">
+              <div class="review-stars">
+                <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+              </div>
+              <p class="review-text">"Excelente servicio y la comida es deliciosa, el ambiente es muy agradable. 100% recomendado para toda la familia."</p>
+              <p class="review-author">— Cliente verificado</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots">
+          <button class="carousel-dot active" onclick="goToSlide(0)" aria-label="Reseña 1"></button>
+          <button class="carousel-dot" onclick="goToSlide(1)" aria-label="Reseña 2"></button>
+          <button class="carousel-dot" onclick="goToSlide(2)" aria-label="Reseña 3"></button>
+          <button class="carousel-dot" onclick="goToSlide(3)" aria-label="Reseña 4"></button>
+          <button class="carousel-dot" onclick="goToSlide(4)" aria-label="Reseña 5"></button>
+        </div>
+
+        <div class="carousel-arrows">
+          <button class="carousel-arrow" onclick="prevSlide()" aria-label="Reseña anterior">❮</button>
+          <button class="carousel-arrow" onclick="nextSlide()" aria-label="Siguiente reseña">❯</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORMULARIO DE PEDIDO ===== -->
+  <section class="order-section" id="pedido">
+    <div class="container">
+      <div class="section-divider fade-in"></div>
+      <h2 class="section-title fade-in">Haz Tu <span class="red-accent">Pedido</span></h2>
+      <p class="section-subtitle fade-in">Completa el formulario y envíalo directo por WhatsApp</p>
+
+      <div class="order-form-wrapper fade-in">
+        <form id="orderForm" onsubmit="sendWhatsApp(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Nombre completo <span class="required">*</span></label>
+              <input type="text" id="nombre" class="form-control" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono <span class="required">*</span></label>
+              <input type="tel" id="telefono" class="form-control" placeholder="33 1234 5678" required
+                pattern="[0-9\s\-]{10,15}" title="Ingresa un número de teléfono válido">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="servicio">Tipo de servicio <span class="required">*</span></label>
+              <select id="servicio" class="form-control" required onchange="toggleAddress()">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="domicilio">🛵 Entrega a domicilio</option>
+                <option value="tienda">🏪 Recoger en tienda</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pizza">Pizza elegida <span class="required">*</span></label>
+              <select id="pizza" class="form-control" required>
+                <option value="" disabled selected>Elige tu pizza</option>
+                <option value="Margherita - $120">🍕 Margherita — $120 MXN</option>
+                <option value="Pepperoni - $150">🍕 Pepperoni — $150 MXN</option>
+                <option value="Hawaiana - $140">🍕 Hawaiana — $140 MXN</option>
+                <option value="Mexicana - $160">🍕 Mexicana — $160 MXN</option>
+                <option value="4 Quesos - $170">🍕 4 Quesos — $170 MXN</option>
+                <option value="Leñadora - $180">🔥 Leñadora — $180 MXN</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cantidad">Cantidad <span class="required">*</span></label>
+            <select id="cantidad" class="form-control" required>
+              <option value="1">1 pizza</option>
+              <option value="2">2 pizzas</option>
+              <option value="3">3 pizzas</option>
+              <option value="4">4 pizzas</option>
+              <option value="5">5 pizzas</option>
+              <option value="6+">6 o más (especificar en notas)</option>
+            </select>
+          </div>
+
+          <div class="form-group hidden" id="address-group">
+            <label for="direccion">Dirección de entrega <span class="required">*</span></label>
+            <input type="text" id="direccion" class="form-control" placeholder="Calle, número, colonia, referencias">
+          </div>
+
+          <div class="form-group">
+            <label for="notas">Notas especiales</label>
+            <textarea id="notas" class="form-control" placeholder="Ingredientes extra, indicaciones de entrega, alergias..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Enviar Pedido por WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="section-divider fade-in"></div>
+      <h2 class="section-title fade-in">Encuéntranos <span class="gold-accent">Aquí</span></h2>
+      <p class="section-subtitle fade-in">Ven a visitarnos o contáctanos para cualquier pregunta</p>
+
+      <div class="contact-grid">
+        <div class="contact-info fade-in-left">
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <h4>Horario de Atención</h4>
+              <p>Martes a Domingo: 1:00 pm — 10:00 pm</p>
+              <p style="color: var(--red); font-weight: 500;">Lunes: Cerrado</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Dirección</h4>
+              <p>Independencia 3322 Local 5, Parques del Bosque,<br>San Pedro Tlaquepaque, Jalisco<br>(Plaza Del Bosque)</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Teléfono</h4>
+              <a href="tel:+523338033922">33 3803 3922</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon">🌐</div>
+            <div>
+              <h4>Síguenos y Ordena</h4>
+              <div class="social-links">
+                <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">📱</a>
+                <a href="https://www.ubereats.com" target="_blank" rel="noopener" class="social-link" aria-label="Uber Eats">🛵</a>
+                <a href="https://www.rappi.com.mx" target="_blank" rel="noopener" class="social-link" aria-label="Rappi">🛍️</a>
+                <a href="https://wa.me/523338033922" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp">💬</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrapper fade-in-right">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.0!2d-103.305!3d20.635!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sIndependencia+3322%2C+Parques+del+Bosque%2C+San+Pedro+Tlaquepaque%2C+Jalisco!5e0!3m2!1ses!2smx!4v1700000000000"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Ubicación de Star's Pizza en Google Maps">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">⭐ <span>Star's Pizza</span></div>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#pedido">Pedidos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="footer-social">
+          <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">📱</a>
+          <a href="https://www.ubereats.com" target="_blank" rel="noopener" aria-label="Uber Eats">🛵</a>
+          <a href="https://www.rappi.com.mx" target="_blank" rel="noopener" aria-label="Rappi">🛍️</a>
+          <a href="https://wa.me/523338033922" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Star's Pizza · San Pedro Tlaquepaque, Jalisco</p>
+        <p class="footer-pride">Amigable con LGBTQ+ 🏳️‍🌈</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING WHATSAPP ===== -->
+  <a href="https://wa.me/523338033922?text=Hola%20Star's%20Pizza!%20Me%20gustaría%20hacer%20un%20pedido%20🍕"
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== NAVBAR SCROLL BEHAVIOR =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 60) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+
+    // ===== MOBILE MENU =====
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+
+    mobileToggle.addEventListener('click', () => {
+      mobileToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+      mobileOverlay.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    });
+
+    mobileOverlay.addEventListener('click', closeMenu);
+
+    function closeMenu() {
+      mobileToggle.classList.remove('active');
+      navLinks.classList.remove('open');
+      mobileOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // ===== SCROLL ANIMATIONS =====
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          // Stagger animations within the same section
+          const siblings = entry.target.parentElement.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right');
+          let delay = 0;
+          siblings.forEach((sibling, i) => {
+            if (sibling === entry.target) {
+              delay = i * 100;
+            }
+          });
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, Math.min(delay, 400));
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+      observer.observe(el);
+    });
+
+    // ===== REVIEWS CAROUSEL =====
+    let currentSlide = 0;
+    const totalSlides = 5;
+    const track = document.getElementById('reviewsTrack');
+    const dots = document.querySelectorAll('.carousel-dot');
+    let autoplayInterval;
+
+    function goToSlide(index) {
+      currentSlide = index;
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
+    }
+
+    function startAutoplay() {
+      autoplayInterval = setInterval(nextSlide, 4000);
+    }
+
+    function stopAutoplay() {
+      clearInterval(autoplayInterval);
+    }
+
+    // Start autoplay
+    startAutoplay();
+
+    // Pause on hover
+    const carousel = document.querySelector('.reviews-carousel');
+    carousel.addEventListener('mouseenter', stopAutoplay);
+    carousel.addEventListener('mouseleave', startAutoplay);
+
+    // Touch/Swipe support
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    carousel.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      stopAutoplay();
+    }, { passive: true });
+
+    carousel.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      startAutoplay();
+    }, { passive: true });
+
+    // ===== PIZZA SELECTION =====
+    const pizzaMap = {
+      'margherita': 'Margherita - $120',
+      'pepperoni': 'Pepperoni - $150',
+      'hawaiana': 'Hawaiana - $140',
+      'mexicana': 'Mexicana - $160',
+      'cuatro-quesos': '4 Quesos - $170',
+      'lenadora': 'Leñadora - $180'
+    };
+
+    function selectPizza(type) {
+      const pizzaSelect = document.getElementById('pizza');
+      const targetValue = pizzaMap[type];
+      if (targetValue) {
+        for (let option of pizzaSelect.options) {
+          if (option.value === targetValue) {
+            option.selected = true;
+            break;
+          }
+        }
+      }
+
+      // Smooth scroll to order form
+      document.getElementById('pedido').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+      // Flash effect on the form
+      const formWrapper = document.querySelector('.order-form-wrapper');
+      formWrapper.style.boxShadow = '0 0 40px var(--red-glow)';
+      setTimeout(() => {
+        formWrapper.style.boxShadow = '';
+      }, 1500);
+    }
+
+    // ===== ADDRESS TOGGLE =====
+    function toggleAddress() {
+      const servicio = document.getElementById('servicio').value;
+      const addressGroup = document.getElementById('address-group');
+      const addressInput = document.getElementById('direccion');
+
+      if (servicio === 'domicilio') {
+        addressGroup.classList.remove('hidden');
+        addressGroup.classList.add('show');
+        addressInput.required = true;
+      } else {
+        addressGroup.classList.add('hidden');
+        addressGroup.classList.remove('show');
+        addressInput.required = false;
+        addressInput.value = '';
+      }
+    }
+
+    // ===== WHATSAPP ORDER =====
+    function sendWhatsApp(e) {
+      e.preventDefault();
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const telefono = document.getElementById('telefono').value.trim();
+      const servicio = document.getElementById('servicio').value;
+      const pizza = document.getElementById('pizza').value;
+      const cantidad = document.getElementById('cantidad').value;
+      const direccion = document.getElementById('direccion').value.trim();
+      const notas = document.getElementById('notas').value.trim();
+
+      if (!nombre || !telefono || !servicio || !pizza) {
+        alert('Por favor completa todos los campos obligatorios.');
+        return;
+      }
+
+      const servicioTexto = servicio === 'domicilio' ? '🛵 Entrega a domicilio' : '🏪 Recoger en tienda';
+
+      let mensaje = `🍕 *NUEVO PEDIDO — Star's Pizza*\n`;
+      mensaje += `━━━━━━━━━━━━━━━\n`;
+      mensaje += `👤 *Nombre:* ${nombre}\n`;
+      mensaje += `📞 *Teléfono:* ${telefono}\n`;
+      mensaje += `📦 *Servicio:* ${servicioTexto}\n`;
+      mensaje += `🍕 *Pizza:* ${pizza}\n`;
+      mensaje += `🔢 *Cantidad:* ${cantidad}\n`;
+
+      if (servicio === 'domicilio' && direccion) {
+        mensaje += `📍 *Dirección:* ${direccion}\n`;
+      }
+
+      if (notas) {
+        mensaje += `📝 *Notas:* ${notas}\n`;
+      }
+
+      mensaje += `━━━━━━━━━━━━━━━\n`;
+      mensaje += `¡Gracias por tu pedido! 🙏`;
+
+      const whatsappUrl = `https://wa.me/523338033922?text=${encodeURIComponent(mensaje)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // ===== ACTIVE NAV LINK HIGHLIGHT =====
+    const sections = document.querySelectorAll('section[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a[href^="#"]');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 200;
+        if (window.pageYOffset >= sectionTop) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navAnchors.forEach(anchor => {
+        anchor.style.color = '';
+        if (anchor.getAttribute('href') === `#${current}`) {
+          anchor.style.color = 'var(--red)';
+        }
+      });
+    }, { passive: true });
+
+    // ===== SMOOTH REVEAL ON LOAD =====
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '0';
+      document.body.style.transition = 'opacity 0.5s ease';
+      requestAnimationFrame(() => {
+        document.body.style.opacity = '1';
+      });
+    });
+  </script>
+</body>
+</html>
